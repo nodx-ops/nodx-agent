@@ -12,6 +12,10 @@ name: ci
 on:
   push:
     branches: [main]
+    # Version tags cut the release artifacts (.deb/.rpm/tarball) via the `release`
+    # job below. Without this the job's `if:` guard on `refs/tags/v` is
+    # unreachable, so tagging the repo produced no release at all.
+    tags: ["v*"]
   pull_request:
     branches: [main]
 
